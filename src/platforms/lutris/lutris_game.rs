@@ -1,11 +1,13 @@
 use steam_shortcuts_util::{shortcut::ShortcutOwned, Shortcut};
 
 use serde::Deserialize;
+use serde::de::Error;
 
 use super::LutrisSettings;
 
 #[derive(Deserialize, Clone)]
 pub struct LutrisGame {
+    #[serde(deserialize_with = "deserialize_id")]
     pub id: i64,
     pub slug: String,
     pub name: String,
@@ -15,6 +17,23 @@ pub struct LutrisGame {
     // pub installed: bool,
     // pub details: String,
     pub settings: Option<LutrisSettings>,
+}
+
+fn deserialize_id<'de, D>(deserializer: D) -> Result<i64, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Id {
+        Integer(i64),
+        String(String),
+    }
+
+    match Id::deserialize(deserializer)? {
+        Id::Integer(id) => Ok(id),
+        Id::String(id) => id.parse().map_err(D::Error::custom),
+    }
 }
 
 impl From<LutrisGame> for ShortcutOwned {
