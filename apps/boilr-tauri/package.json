@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
-    "@fontsource/pixelify-sans": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/pixelify-sans": "^5.3.1",
     "@tauri-apps/api": "^2.12.2",
     "clsx": "^2.1.1",
     "react": "^19.3.0",
@@ -24,6 +24,6 @@
     "@vitejs/plugin-react": "^6.3.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   }
 }
