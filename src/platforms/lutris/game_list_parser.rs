@@ -47,6 +47,16 @@ mod tests {
     }
 
     #[test]
+    fn reads_string_id() -> eyre::Result<()> {
+        let games = parse_lutris_games(
+            r#"[{"id":"4","slug":"gta-iv","name":"GTA IV","runner":"wine"}]"#,
+        )?;
+
+        assert_eq!(games[0].id, 4);
+        Ok(())
+    }
+
+    #[test]
     fn reads_name() -> eyre::Result<()> {
         let content = include_str!("test_output.txt");
 
